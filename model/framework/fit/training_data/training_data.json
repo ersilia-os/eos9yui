@@ -1,0 +1,43 @@
+{
+  "eos_id": "eos9yui",
+  "slug": "natural-product-likeness",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The labels say which database a molecule came from: COCONUT (natural product) or ZINC (synthetic). The model served is one of the authors' five folds.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "membership",
+  "negatives": "borrowed",
+  "training_subset": "train_split",
+  "n_trained": 484280,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "np_score",
+      "status": "extracted",
+      "file": "data/np_score.csv",
+      "n_rows": 484280,
+      "n_positives": 315810,
+      "label_type": "binary",
+      "label_rule": "1 = natural product (COCONUT), 0 = synthetic molecule (ZINC)",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 5,
+      "source": "https://datastore.uni-muenster.de/api/records/k0ha4-b0245/files/data.zip/content",
+      "source_key": "data/coconut_synthetic.csv in the zip, columns smiles and is_np; rows kept by to_keep_molecules.pkl, without the first of the five validation parts (shuffle with seed 42)",
+      "dataset_url": "https://doi.org/10.17879/50059658640",
+      "data_license": "CC-BY-4.0 AND NOASSERTION",
+      "data_license_source": "https://doi.org/10.17879/50059658640",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "experiment.py of the authors makes the split; the rebuilt rows of fold 0 (aux_cv0.pt) are these 484,280.",
+      "note": "The authors' table has 632,225 rows. They left out 26,874 that are in their test sets, and used 121,071 for validation. n_unparseable_smiles counted with RDKit 2024.09.6.",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
